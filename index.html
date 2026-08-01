@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="مارد الأرقام - لعبة ذكاء عربية يحاول فيها المارد اكتشاف الرقم السري الذي اخترته" />
+  <title>🧞 مارد الأرقام</title>
+
+  <!-- الخطوط العربية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- ملف التنسيق -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- أيقونة الموقع -->
+  <link rel="icon" type="image/svg+xml" href="assets/genie.svg" />
+</head>
+<body class="personality-blue">
+
+  <!-- ==================================================================
+       الخلفية السحرية (طبقات)
+       ================================================================== -->
+  <div class="magic-bg"></div>
+  <div class="stars"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- ==================================================================
+       حاوية التطبيق
+       ================================================================== -->
+  <div class="app">
+
+    <!-- ==================================================================
+         شريط الأدوات العلوي
+         ================================================================== -->
+    <div class="toolbar">
+      <div class="title">🧞 مارد الأرقام</div>
+      <div class="tools">
+        <!-- زر كتم/تشغيل الصوت -->
+        <button class="icon-btn active" id="soundToggle" title="الصوت" aria-label="تشغيل/كتم الصوت">🔊</button>
+        <!-- زر الموسيقى -->
+        <button class="icon-btn active" id="musicToggle" title="الموسيقى" aria-label="تشغيل/إيقاف الموسيقى">🎵</button>
+        <!-- زر تغيير الشخصية -->
+        <button class="icon-btn" id="personaToggle" title="شخصية المارد" aria-label="تغيير شخصية المارد">🎭</button>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         الشاشة 1: الترحيب
+         ================================================================== -->
+    <section class="screen active" id="screen-welcome">
+      <div class="welcome">
+        <div class="genie-wrap" id="genieWelcome">
+          <!-- يُحقن SVG المارد هنا عبر JavaScript -->
+        </div>
+        <h1>🧞 مارد الأرقام</h1>
+        <p class="subtitle">مرحبًا بك!</p>
+
+        <div class="intro">
+          <p>أنا <strong>مارد الأرقام</strong>.</p>
+          <p>اختر أي رقم داخل المجال الذي تحدده، وسأحاول اكتشافه بأقل عدد ممكن من الأسئلة.</p>
+          <p style="margin-top:12px; color: var(--gold);">هل أنت مستعد؟</p>
+        </div>
+
+        <!-- اختيار الشخصية -->
+        <div class="personality-picker" id="personaPicker">
+          <button class="persona-btn persona-blue active" data-persona="blue" title="المارد الأزرق" aria-label="المارد الأزرق"></button>
+          <button class="persona-btn persona-red" data-persona="red" title="المارد الأحمر" aria-label="المارد الأحمر"></button>
+          <button class="persona-btn persona-gold" data-persona="gold" title="المارد الذهبي" aria-label="المارد الذهبي"></button>
+          <button class="persona-btn persona-purple" data-persona="purple" title="المارد البنفسجي" aria-label="المارد البنفسجي"></button>
+        </div>
+
+        <button class="btn btn-primary" id="btnStart">ابدأ اللعبة</button>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         الشاشة 2: إعداد المجال
+         ================================================================== -->
+    <section class="screen" id="screen-setup">
+      <div class="setup">
+        <div class="genie-wrap" id="genieSetup"></div>
+        <h2>حدّد مجال الرقم السري</h2>
+        <p class="subtitle" style="margin-bottom:24px;">اختر الحد الأدنى والأعلى، ثم فكّر في رقمك السري.</p>
+
+        <div class="field-group">
+          <div class="field">
+            <label for="minInput">الحد الأدنى</label>
+            <input type="number" id="minInput" value="1" min="-1000000" max="1000000" />
+          </div>
+          <div class="field">
+            <label for="maxInput">الحد الأعلى</label>
+            <input type="number" id="maxInput" value="1000" min="-1000000" max="1000000" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field">
+            <label for="difficultySelect">مستوى الصعوبة</label>
+            <select id="difficultySelect">
+              <option value="easy">سهل (بحث ثنائي)</option>
+              <option value="smart">ذكي (Information Gain)</option>
+              <option value="genie" selected>مارد (توليد ديناميكي)</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btnConfirmNumber">لقد اخترت الرقم</button>
+        <button class="btn btn-secondary" id="btnBackToWelcome" style="margin-right:10px;">رجوع</button>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         الشاشة 3: اللعب
+         ================================================================== -->
+    <section class="screen" id="screen-game">
+      <div class="game-layout">
+
+        <!-- اللوحة الرئيسية -->
+        <div class="game-main">
+          <!-- المارد -->
+          <div class="genie-wrap" id="genieGame"></div>
+
+          <!-- فقاعة الكلام -->
+          <div class="speech-bubble" id="speechBubble">
+            🧞 دعني أفكر قليلاً...
+          </div>
+
+          <!-- الإحصائيات -->
+          <div class="stats-bar">
+            <div class="stat">
+              <span class="label">المجال الحالي</span>
+              <span class="value" id="statRange">—</span>
+            </div>
+            <div class="stat">
+              <span class="label">الاحتمالات</span>
+              <span class="value" id="statCount">—</span>
+            </div>
+            <div class="stat">
+              <span class="label">عدد الأسئلة</span>
+              <span class="value" id="statQuestions">0</span>
+            </div>
+            <div class="stat">
+              <span class="label">الوقت</span>
+              <span class="value" id="statTime">00:00</span>
+            </div>
+          </div>
+
+          <!-- شريط التقدم -->
+          <div class="progress-wrap">
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <!-- السؤال الحالي -->
+          <div class="speech-bubble" id="currentQuestion" style="font-size:1.25rem; font-weight:700;">
+            ...
+          </div>
+
+          <!-- أزرار الإجابة -->
+          <div class="answer-buttons">
+            <button class="btn btn-yes" id="btnYes">✅ نعم</button>
+            <button class="btn btn-no" id="btnNo">❌ لا</button>
+          </div>
+        </div>
+
+        <!-- الشريط الجانبي: سجل الأسئلة -->
+        <aside class="sidebar">
+          <h3>📜 سجل الأسئلة</h3>
+          <ul class="log-list" id="logList">
+            <!-- تُحقن العناصر ديناميكيًا -->
+          </ul>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         الشاشة 4: النصر / النتيجة
+         ================================================================== -->
+    <section class="screen" id="screen-victory">
+      <div class="victory">
+        <div class="emoji">🎉</div>
+        <h2>لقد عرفت الرقم!</h2>
+        <p class="subtitle">رقمك هو:</p>
+        <div class="number-reveal" id="finalNumber">—</div>
+
+        <!-- الإحصائيات النهائية -->
+        <div class="final-stats">
+          <div class="final-stat">
+            <span class="label">عدد الأسئلة</span>
+            <span class="value" id="finalQuestions">0</span>
+          </div>
+          <div class="final-stat">
+            <span class="label">الوقت</span>
+            <span class="value" id="finalTime">00:00</span>
+          </div>
+          <div class="final-stat">
+            <span class="label">الأرقام المستبعدة</span>
+            <span class="value" id="finalEliminated">0</span>
+          </div>
+          <div class="final-stat">
+            <span class="label">كفاءة التخمين</span>
+            <span class="value" id="finalEfficiency">—</span>
+          </div>
+        </div>
+
+        <!-- المخطط البياني -->
+        <div class="chart-wrap">
+          <h3>📊 تقلّص الاحتمالات بعد كل سؤال</h3>
+          <canvas id="chartCanvas" width="600" height="200"></canvas>
+        </div>
+
+        <!-- أفضل سؤال -->
+        <div class="speech-bubble" id="bestQuestionInfo" style="max-width:500px;">
+          —
+        </div>
+
+        <!-- الإنجازات -->
+        <div class="achievements" id="achievementsList">
+          <!-- تُحقن ديناميكيًا -->
+        </div>
+
+        <!-- تقييم المارد -->
+        <div class="rating">
+          <p class="subtitle">قيّم المارد:</p>
+          <div class="stars-row" id="starsRow">
+            <span class="star" data-value="1">★</span>
+            <span class="star" data-value="2">★</span>
+            <span class="star" data-value="3">★</span>
+            <span class="star" data-value="4">★</span>
+            <span class="star" data-value="5">★</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btnPlayAgain">العب مرة أخرى</button>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         الفوتر
+         ================================================================== -->
+    <footer class="footer">
+      صُنع بحب ✨ — مارد الأرقام | HTML · CSS · Vanilla JS
+    </footer>
+  </div>
+
+  <!-- ==================================================================
+       حاوية الإشعارات
+       ================================================================== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ==================================================================
+       ملفات JavaScript (بالترتيب الصحيح للتبعيات)
+       ================================================================== -->
+  <script src="utils.js"></script>
+  <script src="questions.js"></script>
+  <script src="algorithm.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

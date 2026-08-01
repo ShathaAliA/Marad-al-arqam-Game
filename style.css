@@ -1,0 +1,882 @@
+/* ====================================================================
+   style.css — تصميم لعبة "مارد الأرقام"
+   --------------------------------------------------------------------
+   - دعم كامل للغة العربية (RTL).
+   - الوضع الداكن افتراضيًا.
+   - تصميم متجاوب (الهاتف + الحاسب).
+   - خلفية مستوحاة من عالم السحر والمصابيح القديمة.
+   - انتقالات وحركات سلسة.
+   - متغيرات CSS لتغيير شخصية المارد بسهولة.
+   جميع التعليقات باللغة العربية.
+   ==================================================================== */
+
+/* ==================================================================
+   القسم 1: المتغيرات (ألوان الشخصيات + عام)
+   ================================================================== */
+
+:root {
+  /* ألوان الواجهة العامة */
+  --bg-deep: #0a0e1a;          /* خلفية عميقة */
+  --bg-mid: #131a2e;           /* خلفية متوسطة */
+  --bg-card: rgba(23, 30, 54, 0.85);
+  --bg-glass: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 215, 0, 0.18);
+  --text: #f5f0e1;
+  --text-dim: #b8b0a0;
+  --gold: #ffd700;
+  --gold-soft: #f0c75e;
+  --accent: #4fc3f7;
+  --success: #66bb6a;
+  --danger: #ef5350;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+
+  /* ألوان المارد الافتراضية (المارد الأزرق) */
+  --genie-light: #4fc3f7;
+  --genie-dark: #0277bd;
+  --genie-accent: #ffd700;
+  --genie-eye: #1a237e;
+
+  /* الخطوط */
+  --font-main: 'Cairo', 'Tajawal', sans-serif;
+
+  /* الأبعاد */
+  --radius: 18px;
+  --radius-sm: 10px;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* شخصيات المارد */
+.personality-blue {
+  --genie-light: #4fc3f7;
+  --genie-dark: #0277bd;
+  --genie-accent: #ffd700;
+  --genie-eye: #1a237e;
+}
+.personality-red {
+  --genie-light: #ff8a80;
+  --genie-dark: #c62828;
+  --genie-accent: #ffeb3b;
+  --genie-eye: #4a0000;
+}
+.personality-gold {
+  --genie-light: #ffe082;
+  --genie-dark: #f9a825;
+  --genie-accent: #fff8e1;
+  --genie-eye: #5d4037;
+}
+.personality-purple {
+  --genie-light: #ce93d8;
+  --genie-dark: #6a1b9a;
+  --genie-accent: #ffd700;
+  --genie-eye: #311b92;
+}
+
+/* ==================================================================
+   القسم 2: إعادة الضبط العامة
+   ================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-deep);
+  color: var(--text);
+  min-height: 100vh;
+  direction: rtl;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ==================================================================
+   القسم 3: الخلفية السحرية
+   ================================================================== */
+
+/* طبقات الخلفية: تدرّج + نجوم + ضباب */
+.magic-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(79, 195, 247, 0.12), transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(255, 215, 0, 0.10), transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(106, 27, 154, 0.08), transparent 60%),
+    linear-gradient(180deg, #0a0e1a 0%, #0d1224 50%, #0a0e1a 100%);
+}
+
+/* نجوم متلألئة */
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 25% 15%, #fff, transparent),
+    radial-gradient(1px 1px at 50% 40%, #fff, transparent),
+    radial-gradient(1px 1px at 75% 25%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 15% 70%, #ffd700, transparent),
+    radial-gradient(1px 1px at 85% 60%, #fff, transparent),
+    radial-gradient(1px 1px at 40% 85%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 65% 75%, #4fc3f7, transparent),
+    radial-gradient(1px 1px at 10% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 90% 10%, #fff, transparent);
+  background-size: 100% 100%;
+  animation: twinkle 4s ease-in-out infinite alternate;
+  opacity: 0.6;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.7; }
+}
+
+/* جسيمات عائمة (غبار سحري) */
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  bottom: -10px;
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+  animation: floatUp linear infinite;
+  box-shadow: 0 0 6px var(--gold);
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-100vh) translateX(40px); opacity: 0; }
+}
+
+/* ==================================================================
+   القسم 4: الحاوية الرئيسية والشاشات
+   ================================================================== */
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+  min-height: 100vh;
+}
+
+/* الشاشة: تُعرض واحدة فقط */
+.screen {
+  display: none;
+  animation: fadeInUp 0.6s ease both;
+}
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================================================================
+   القسم 5: شاشة الترحيب
+   ================================================================== */
+
+.welcome {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.welcome .genie-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.welcome h1 {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  margin-bottom: 12px;
+}
+
+.welcome .subtitle {
+  font-size: 1.2rem;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.welcome .intro {
+  max-width: 600px;
+  margin: 24px auto;
+  font-size: 1.05rem;
+  line-height: 2;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  backdrop-filter: blur(8px);
+}
+
+/* ==================================================================
+   القسم 6: المارد (الأنيميشن)
+   ================================================================== */
+
+.genie-wrap {
+  position: relative;
+  width: 200px;
+  height: 240px;
+  margin: 0 auto;
+}
+
+.genie-wrap img,
+.genie-wrap svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 25px rgba(79, 195, 247, 0.5));
+  animation: genieFloat 3s ease-in-out infinite;
+}
+
+@keyframes genieFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(-1deg); }
+}
+
+/* حالة التفكير */
+.genie-wrap.thinking img,
+.genie-wrap.thinking svg {
+  animation: genieThink 1.2s ease-in-out infinite;
+}
+@keyframes genieThink {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.03); }
+}
+
+/* وميض العينين */
+.genie-pupil {
+  animation: eyeGlow 2s ease-in-out infinite;
+}
+@keyframes eyeGlow {
+  0%, 100% { fill: var(--genie-eye); }
+  50% { fill: var(--gold); }
+}
+
+/* الدخان */
+.genie-smoke {
+  animation: smokePulse 2.5s ease-in-out infinite;
+}
+@keyframes smokePulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+/* فقاعة الكلام */
+.speech-bubble {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 24px;
+  margin: 16px auto;
+  max-width: 560px;
+  text-align: center;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+  animation: bubblePop 0.4s ease both;
+}
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 18px;
+  height: 18px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+@keyframes bubblePop {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ==================================================================
+   القسم 7: الأزرار
+   ================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-main);
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 14px 32px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+  min-height: 52px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+  color: #1a1208;
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(255, 215, 0, 0.45);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, #43a047, #66bb6a);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(67, 160, 71, 0.3);
+  font-size: 1.3rem;
+  flex: 1;
+}
+.btn-yes:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(67, 160, 71, 0.45); }
+
+.btn-no {
+  background: linear-gradient(135deg, #e53935, #ef5350);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(229, 57, 53, 0.3);
+  font-size: 1.3rem;
+  flex: 1;
+}
+.btn-no:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(229, 57, 53, 0.45); }
+
+.btn-secondary {
+  background: var(--bg-glass);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover {
+  background: rgba(255, 215, 0, 0.1);
+  border-color: var(--gold);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ==================================================================
+   القسم 8: شاشة الإعداد (تحديد المجال)
+   ================================================================== */
+
+.setup {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.setup h2 {
+  color: var(--gold);
+  margin-bottom: 24px;
+  font-size: 1.6rem;
+}
+
+.field-group {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.field {
+  flex: 1;
+  min-width: 140px;
+}
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+.field input,
+.field select {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 1.1rem;
+  text-align: center;
+  transition: var(--transition);
+}
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.15);
+}
+
+/* ==================================================================
+   القسم 9: شاشة اللعب
+   ================================================================== */
+
+.game-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* لوحة المارد والسؤال */
+.game-main {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+/* لوحة الإحصائيات */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+@media (max-width: 600px) {
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+}
+
+.stat {
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 8px;
+  text-align: center;
+}
+.stat .label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+.stat .value {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* شريط التقدم */
+.progress-wrap {
+  margin: 20px 0;
+}
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: var(--bg-glass);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--genie-light), var(--gold));
+  border-radius: 6px;
+  transition: width 0.6s ease;
+  width: 0%;
+}
+
+/* أزرار الإجابة */
+.answer-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+/* ==================================================================
+   القسم 10: سجل الأسئلة (الشريط الجانبي)
+   ================================================================== */
+
+.sidebar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.sidebar h3 {
+  color: var(--gold);
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.log-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.log-item {
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  animation: fadeInUp 0.4s ease both;
+}
+.log-item .q {
+  display: block;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.log-item .a {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.log-item .a.yes { background: rgba(67, 160, 71, 0.2); color: #81c784; }
+.log-item .a.no { background: rgba(229, 57, 53, 0.2); color: #e57373; }
+
+/* ==================================================================
+   القسم 11: شاشة النصر
+   ================================================================== */
+
+.victory {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.victory .emoji {
+  font-size: 4rem;
+  animation: bounce 1s ease infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.victory h2 {
+  font-size: 2rem;
+  color: var(--gold);
+  margin: 16px 0;
+}
+
+.victory .number-reveal {
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--gold);
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+  margin: 20px 0;
+  animation: numberPop 0.8s ease both;
+}
+@keyframes numberPop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* بطاقات الإحصائيات النهائية */
+.final-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  max-width: 600px;
+  margin: 24px auto;
+}
+.final-stat {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+.final-stat .label { color: var(--text-dim); font-size: 0.85rem; }
+.final-stat .value { color: var(--gold); font-size: 1.5rem; font-weight: 700; }
+
+/* المخطط البياني */
+.chart-wrap {
+  max-width: 600px;
+  margin: 24px auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.chart-wrap h3 { color: var(--gold); margin-bottom: 12px; }
+#chartCanvas {
+  width: 100%;
+  height: 200px;
+  display: block;
+}
+
+/* تقييم النجوم */
+.rating {
+  margin: 24px auto;
+  text-align: center;
+}
+.rating .stars-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 2.2rem;
+  direction: ltr;
+}
+.rating .star {
+  cursor: pointer;
+  color: #444;
+  transition: var(--transition);
+}
+.rating .star.active,
+.rating .star:hover,
+.rating .star:hover ~ .star { /* معكوس بسبب RTL */ }
+.rating .star.active { color: var(--gold); text-shadow: 0 0 12px rgba(255,215,0,0.6); }
+
+/* ==================================================================
+   القسم 12: شريط الأدوات العلوي
+   ================================================================== */
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.toolbar .title {
+  font-size: 1.4rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.toolbar .tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.icon-btn:hover {
+  background: rgba(255, 215, 0, 0.15);
+  border-color: var(--gold);
+  transform: scale(1.1);
+}
+.icon-btn.active {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: var(--gold);
+}
+
+/* ==================================================================
+   القسم 13: الإنجازات
+   ================================================================== */
+
+.achievements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 20px 0;
+}
+.achievement {
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.4;
+  transition: var(--transition);
+}
+.achievement.unlocked {
+  opacity: 1;
+  border-color: var(--gold);
+  background: rgba(255, 215, 0, 0.1);
+  animation: achievementPop 0.5s ease;
+}
+@keyframes achievementPop {
+  0% { transform: scale(0.8); }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* ==================================================================
+   القسم 14: اختيار الشخصية
+   ================================================================== */
+
+.personality-picker {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.persona-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.persona-btn:hover { transform: scale(1.15); }
+.persona-btn.active { border-color: var(--gold); box-shadow: 0 0 15px var(--gold); }
+.persona-blue { background: linear-gradient(135deg, #4fc3f7, #0277bd); }
+.persona-red { background: linear-gradient(135deg, #ff8a80, #c62828); }
+.persona-gold { background: linear-gradient(135deg, #ffe082, #f9a825); }
+.persona-purple { background: linear-gradient(135deg, #ce93d8, #6a1b9a); }
+
+/* ==================================================================
+   القسم 15: الإشعارات (Toast)
+   ================================================================== */
+
+.toast-container {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--bg-card);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 12px 24px;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+  animation: toastIn 0.4s ease, toastOut 0.4s ease 2.6s forwards;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes toastOut {
+  to { opacity: 0; transform: translateY(-20px); }
+}
+
+/* ==================================================================
+   القسم 16: تأثير الكونفيتي
+   ================================================================== */
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ==================================================================
+   القسم 17: الفوتر
+   ================================================================== */
+
+.footer {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* ==================================================================
+   القسم 18: تجاوب الهاتف
+   ================================================================== */
+
+@media (max-width: 600px) {
+  .welcome h1 { font-size: 2rem; }
+  .victory .number-reveal { font-size: 3rem; }
+  .btn { width: 100%; }
+  .answer-buttons { flex-direction: column; }
+  .stat .value { font-size: 1.1rem; }
+  .toolbar .title { font-size: 1.1rem; }
+}
+
+/* ==================================================================
+   القسم 19: إمكانية الوصول
+   ================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* تركيز واضح للوحة المفاتيح */
+.btn:focus-visible,
+.icon-btn:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
