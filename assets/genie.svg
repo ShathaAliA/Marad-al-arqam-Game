@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  أيقونة المارد - مارد الأرقام
+  رسم SVG قابل للتلوين ديناميكيًا عبر متغيرات CSS
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="200" height="240" role="img" aria-label="مارد الأرقام">
+  <defs>
+    <!-- تدرّج لوني للجسم -->
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--genie-light, #4fc3f7)"/>
+      <stop offset="100%" stop-color="var(--genie-dark, #0277bd)"/>
+    </linearGradient>
+    <!-- تدرّج للدخان -->
+    <radialGradient id="smokeGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- دخان سفلي -->
+  <g class="genie-smoke" opacity="0.5">
+    <ellipse cx="100" cy="220" rx="70" ry="18" fill="url(#smokeGrad)"/>
+    <ellipse cx="80" cy="210" rx="30" ry="10" fill="url(#smokeGrad)"/>
+    <ellipse cx="120" cy="212" rx="28" ry="9" fill="url(#smokeGrad)"/>
+  </g>
+
+  <!-- ذيل الدخان -->
+  <path class="genie-tail" d="M100 215 C 90 195, 110 185, 95 165 C 80 145, 110 135, 90 115"
+        fill="none" stroke="url(#bodyGrad)" stroke-width="22" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- الجسم -->
+  <path class="genie-body" d="M100 120 C 70 120, 55 95, 60 70 C 65 45, 85 35, 100 35 C 115 35, 135 45, 140 70 C 145 95, 130 120, 100 120 Z"
+        fill="url(#bodyGrad)"/>
+
+  <!-- الرأس -->
+  <circle class="genie-head" cx="100" cy="60" r="38" fill="url(#bodyGrad)"/>
+
+  <!-- عمامة -->
+  <path class="genie-turban" d="M62 50 Q 100 18 138 50 Q 130 40 100 38 Q 70 40 62 50 Z" fill="var(--genie-accent, #ffd700)"/>
+  <ellipse cx="100" cy="40" rx="20" ry="8" fill="var(--genie-accent, #ffd700)"/>
+  <!-- ريشة العمامة -->
+  <path d="M100 32 L 104 18 L 96 22 Z" fill="#fff7c2"/>
+
+  <!-- العينان -->
+  <g class="genie-eyes">
+    <ellipse class="genie-eye" cx="86" cy="62" rx="7" ry="9" fill="#ffffff"/>
+    <ellipse class="genie-eye" cx="114" cy="62" rx="7" ry="9" fill="#ffffff"/>
+    <circle class="genie-pupil" cx="86" cy="64" r="3.5" fill="var(--genie-eye, #1a237e)"/>
+    <circle class="genie-pupil" cx="114" cy="64" r="3.5" fill="var(--genie-eye, #1a237e)"/>
+    <!-- بريق العين -->
+    <circle cx="88" cy="61" r="1.2" fill="#ffffff"/>
+    <circle cx="116" cy="61" r="1.2" fill="#ffffff"/>
+  </g>
+
+  <!-- الحاجبان -->
+  <path class="genie-brow" d="M78 50 Q 86 46 94 50" fill="none" stroke="var(--genie-accent, #ffd700)" stroke-width="2.5" stroke-linecap="round"/>
+  <path class="genie-brow" d="M106 50 Q 114 46 122 50" fill="none" stroke="var(--genie-accent, #ffd700)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- الفم -->
+  <path class="genie-mouth" d="M90 76 Q 100 84 110 76" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- أقراط -->
+  <circle cx="64" cy="68" r="3" fill="var(--genie-accent, #ffd700)"/>
+  <circle cx="136" cy="68" r="3" fill="var(--genie-accent, #ffd700)"/>
+
+  <!-- بريق سحري -->
+  <g class="genie-sparkle">
+    <circle cx="150" cy="40" r="2" fill="#fff9c4"/>
+    <circle cx="50" cy="45" r="1.5" fill="#fff9c4"/>
+    <circle cx="160" cy="80" r="1.8" fill="#fff9c4"/>
+  </g>
+</svg>
